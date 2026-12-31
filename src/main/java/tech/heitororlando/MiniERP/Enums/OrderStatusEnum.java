@@ -3,8 +3,7 @@ package tech.heitororlando.MiniERP.Enums;
 public enum OrderStatusEnum {
     PENDING("Pendente"),
     CONFIRMED("Separando"),
-    SHIPPED("Enviado"),
-    DELIVERED("Entregue");
+    SHIPPED("Enviado");
 
     private final String label;
 
