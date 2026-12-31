@@ -2,6 +2,8 @@ package tech.heitororlando.MiniERP.Models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -11,6 +13,7 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tech.heitororlando.MiniERP.Enums.OrderStatusEnum;
 
 @Entity
 @Table(name = "orders")
@@ -25,9 +28,10 @@ public class OrderModel {
 
     @Column(name = "order_date",nullable = false)
     private String orderDate;
-
+        
+    @Enumerated(EnumType.STRING)
     @Column(name = "order_status",nullable = false)
-    private String orderStatus;
+    private OrderStatusEnum orderStatus = OrderStatusEnum.PENDING;
 
     @Column(name = "order_itens",nullable = false)
     private String orderItens;

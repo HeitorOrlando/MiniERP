@@ -4,6 +4,8 @@ import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,6 +14,7 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tech.heitororlando.MiniERP.Enums.RoleEnum;
 
 @Entity
 @Table(name = "employees")
@@ -33,8 +36,9 @@ public class EmployeeModel {
     @Column(name = "employee_password",nullable = false)
     private String employeePassword;
 
-    @Column(name = "employee_role",nullable = false)
-    private String employeeRole;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "employee_role", nullable = false)
+    private RoleEnum employeeRole;
 
     @Column(name = "seller_orders_id")
             @OneToMany(mappedBy = "seller")
