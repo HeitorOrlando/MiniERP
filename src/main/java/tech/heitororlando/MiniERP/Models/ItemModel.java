@@ -11,7 +11,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "items")
+@Table(name = "itens")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
